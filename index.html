@@ -1970,25 +1970,53 @@ body:not(.abierta) .progreso{display:none}
   /* =========================================================
      Música (opcional)
      ========================================================= */
-  var audio = $('#musica'), btnMusica = $('#btn-musica'), intentoMusica = false;
+  // La canción empieza al abrir la carta (el toque en "Abrir mi invitación" la habilita)
+  // y entra con un fundido suave. Si el invitado la pausa, no vuelve a sonar sola.
+  var audio = $('#musica'), btnMusica = $('#btn-musica');
+  var VOLUMEN = 0.55, pausadaPorInvitado = false, pausadaPorSalir = false;
   function pintarMusica() {
     var sonando = !audio.paused;
     btnMusica.classList.toggle('sonando', sonando);
     btnMusica.setAttribute('aria-label', sonando ? 'Pausar música' : 'Reproducir música');
     btnMusica.querySelector('use').setAttribute('href', sonando ? '#i-nota' : '#i-pausa');
   }
-  function iniciarMusica() {
-    if (intentoMusica) return;
-    intentoMusica = true;
-    audio.volume = 0.6;
+  function fundir(hasta, ms) {
+    var desde = audio.volume, t0 = Date.now();
+    (function paso() {
+      var k = Math.min(1, (Date.now() - t0) / ms);
+      try { audio.volume = desde + (hasta - desde) * k; } catch (e) {}
+      if (k < 1) setTimeout(paso, 40);
+    })();
+  }
+  function mostrarBotonMusica() { btnMusica.hidden = false; pintarMusica(); }
+  function desbloquearMusica() {
+    if (pausadaPorInvitado || !audio.paused) return;
+    try { audio.volume = 0; } catch (e) {}
     var p = audio.play();
-    if (p && p.then) {
-      p.then(function () { btnMusica.hidden = false; pintarMusica(); })
-       .catch(function () { /* sin archivo o bloqueado: no se muestra el botón */ });
-    }
+    if (p && p.catch) p.catch(function () { /* sin archivo o bloqueado: se intentará con "Ver invitación" */ });
+  }
+  function callarMusica() {
+    if (btnMusica.hidden) { audio.pause(); try { audio.currentTime = 0; } catch (e) {} }
+  }
+  function sonarMusica() {
+    if (pausadaPorInvitado || audio.paused) return;
+    mostrarBotonMusica();
+    fundir(VOLUMEN, 3000);
+  }
+  function iniciarMusica() {
+    if (pausadaPorInvitado || !audio.paused) return;
+    try { audio.volume = VOLUMEN; } catch (e) {}
+    var p = audio.play();
+    if (p && p.then) p.then(mostrarBotonMusica).catch(function () { /* sin archivo o bloqueado: no se muestra el botón */ });
   }
   btnMusica.addEventListener('click', function () {
-    if (audio.paused) audio.play(); else audio.pause();
+    if (audio.paused) { pausadaPorInvitado = false; try { audio.volume = VOLUMEN; } catch (e) {} audio.play(); }
+    else { pausadaPorInvitado = true; audio.pause(); }
+  });
+  // Al cambiar de app o de pestaña (por ejemplo, para ir a WhatsApp) se pausa y luego continúa
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && !audio.paused) { pausadaPorSalir = true; audio.pause(); }
+    else if (!document.hidden && pausadaPorSalir) { pausadaPorSalir = false; if (!pausadaPorInvitado) audio.play().catch(function () {}); }
   });
   audio.addEventListener('play', pintarMusica);
   audio.addEventListener('pause', pintarMusica);
@@ -2285,6 +2313,7 @@ body:not(.abierta) .progreso{display:none}
       document.documentElement.classList.remove('con-puerta');
       document.body.classList.add('abierta');
       document.dispatchEvent(new Event('invitacion:abierta'));
+      sonarMusica();
       setTimeout(function () { puerta.hidden = true; document.dispatchEvent(new Event('puerta:cerrada')); }, 1400);
       setTimeout(function () { document.body.classList.add('entrada-lista'); }, 3300);
       revelar();
@@ -2432,9 +2461,11 @@ body:not(.abierta) .progreso{display:none}
     }
     pBtn.disabled = true;
     pBtn.innerHTML = '<span class="girar" aria-hidden="true"></span> Buscando tu invitación…';
+    desbloquearMusica(); // este toque permite que la canción suene al abrirse la invitación
     verificar(tel)
       .then(function (res) { abrirInvitacion(res, tel); })
       .catch(function (code) {
+        callarMusica();
         pError.textContent = MENSAJES_ERROR[code] || 'Ocurrió un problema. Inténtalo de nuevo en un momento.';
         pError.hidden = false;
         pBtn.disabled = false;

@@ -207,7 +207,7 @@ function configurar() {
     inv.setColumnWidth(1, 300);
     inv.setColumnWidth(4, 260);
     inv.getRange('D:D').setNumberFormat('@'); // teléfonos como texto
-    inv.getRange('D1').setNote('Celulares de las personas de esta invitación, separados por coma. Ej.: 3001234567, 3109876543. Otro país: +34 662 93 32 74');
+    inv.getRange('D1').setNote('Celulares de las personas de esta invitación, separados por coma. Ej.: 3001234567, 3109876543. Otro país: +34 612 34 56 78');
   }
 
   const res = hoja_(HOJA_RESUMEN);
@@ -326,8 +326,8 @@ function buscarFila_(hoja, clave) {
 /**
  * ¿El número escrito corresponde al de la hoja?
  * Celulares colombianos (10 dígitos): deben coincidir exactos.
- * Números de otro país (por ejemplo +34 662 93 32 74): se aceptan con o sin
- * el indicativo, es decir "34662933274" o "662933274".
+ * Números de otro país (por ejemplo +34 612 34 56 78): se aceptan con o sin
+ * el indicativo, es decir "34612345678" o "612345678".
  */
 function mismoTelefono_(escrito, guardado) {
   if (!escrito || !guardado) return false;
