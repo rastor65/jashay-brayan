@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Brayan y Jashay//Boda//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:recepcion-20270205@boda-brayan-jashay
+DTSTAMP:20261129T120000Z
+DTSTART:20270206T003000Z
+DTEND:20270206T060000Z
+SUMMARY:Recepción · Boda Brayan & Jashay
+LOCATION:Casa de Eventos Casian\, Calle 20A # 7H bis-130\, Riohacha\, La Guajira
+GEO:11.537093;-72.906254
+URL:https://www.google.com/maps/search/?api=1&query=11.537093%2C-72.906254
+DESCRIPTION:Recepción de la boda de Brayan y Jashay. Agradecemos su total puntualidad.\nCómo llegar: https://www.google.com/maps/search/?api=1&query=11.537093%2C-72.906254
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda de Brayan y Jashay
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Recepción · Boda Brayan & Jashay
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

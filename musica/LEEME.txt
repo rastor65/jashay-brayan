@@ -1,0 +1,2 @@
+Coloca aquí tu canción con el nombre cancion.mp3 (idealmente menos de 4 MB).
+Si el archivo no existe, el botón de música simplemente no aparece.

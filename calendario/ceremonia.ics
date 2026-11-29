@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Brayan y Jashay//Boda//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ceremonia-20270205@boda-brayan-jashay
+DTSTAMP:20261129T120000Z
+DTSTART:20270205T223000Z
+DTEND:20270205T233000Z
+SUMMARY:Ceremonia · Boda Brayan & Jashay
+LOCATION:Capilla Episcopal San Carlo Acutis\, Calle 19 # 16-58\, Riohacha\, La Guajira
+GEO:11.535654;-72.918617
+URL:https://www.google.com/maps/search/?api=1&query=11.535654%2C-72.918617
+DESCRIPTION:Ceremonia religiosa de la boda de Brayan y Jashay.\nCómo llegar: https://www.google.com/maps/search/?api=1&query=11.535654%2C-72.918617
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda de Brayan y Jashay
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ceremonia · Boda Brayan & Jashay
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
