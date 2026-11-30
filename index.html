@@ -24,7 +24,10 @@
 <meta property="og:image:alt" content="Brayan y Jashay frente al mar">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F8F4EC' stroke='%23C9A961' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' text-anchor='middle' fill='%236B7A4B'%3EB%26J%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="icono/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icono/icono-32.png">
+<link rel="apple-touch-icon" href="icono/apple-touch-icon.png">
+<link rel="manifest" href="icono/sitio.webmanifest">
 <link rel="preload" as="image" href="fotos/portada-movil.jpg" media="(max-width: 899px), (max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="fotos/portada-escritorio.jpg" media="(min-width: 900px) and (min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,7 +235,7 @@ html.con-puerta,html.con-puerta body{overflow:hidden}
 
 /* Textos */
 .carta__kicker{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--oliva-osc);margin:0 0 4px}
-.carta__nombres{font-family:var(--script);font-weight:400;font-size:clamp(2.7rem,12vw,3.35rem);line-height:1.18;color:var(--oliva);margin:0;white-space:nowrap}
+.carta__nombres{font-family:var(--script);font-weight:400;font-size:clamp(1.8rem,9.2vw,3.35rem);line-height:1.18;color:var(--oliva);margin:0;white-space:nowrap}
 .carta__nombres span{font-family:var(--serif);font-style:italic;font-size:.5em;margin:0 .3em}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
   .carta__nombres{background:linear-gradient(100deg,#8A692A 0%,#C7A256 20%,#F2E1AA 34%,#C7A256 48%,#8A692A 64%,#B48F46 82%,#8A692A 100%);
@@ -321,6 +324,27 @@ html.con-puerta,html.con-puerta body{overflow:hidden}
 @keyframes temblar{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(3px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
 .carta.temblar{animation:temblar .5s ease}
 .puerta.saliendo .carta{transform:translateY(-70px) scale(.96);opacity:0;transition:transform 1s cubic-bezier(.5,0,.2,1),opacity .9s ease}
+/* La carta nunca es más ancha que la pantalla */
+.carta,.puerta__escena{min-width:0;box-sizing:border-box}
+.puerta__escena{max-width:100%}
+/* Celulares angostos (≤ 380 px): carta más compacta para que todo quepa */
+@media (max-width:380px){
+  .puerta__escena{padding-left:10px;padding-right:10px}
+  .carta{padding:104px 16px 18px}
+  .carta::before{inset:7px}.carta::after{inset:10px}
+  .carta .esq{width:30px;height:30px}
+  .carta .esq--3{bottom:11px;right:11px}.carta .esq--4{bottom:11px;left:11px}
+  .carta__kicker{letter-spacing:.26em;font-size:.66rem}
+  .carta__titulo{font-size:1.4rem}
+  .tel{height:52px}
+  .tel__pais{padding:0 8px 0 10px;gap:6px;font-size:.95rem}
+  .tel input{font-size:1.12rem;letter-spacing:.05em;padding:0 10px}
+  .btn--oro{letter-spacing:.14em;font-size:.8rem;gap:8px}
+  .carta__pie{font-size:.74rem;gap:4px 10px}
+  .carta__pie span{display:block;text-align:center;line-height:1.5}
+  .carta__pie span svg{display:inline-block;vertical-align:-2px;margin-right:4px}
+  .paises{width:min(252px,calc(100vw - 40px))}
+}
 
 /* Computador: carta a la izquierda, foto enmarcada a la derecha (como la portada) */
 @media (min-width:900px) and (min-aspect-ratio:1/1){
